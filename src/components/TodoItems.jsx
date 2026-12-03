@@ -1,14 +1,14 @@
 import TodoItem from "./TodoItem.jsx";
 import styles from "./TodoItems.module.css";
-const TodoItems = ({ todoItems }) => {
+const TodoItems = ({ todoItems, onDeleteClick }) => {
   return (
     <div className={styles.itemContainer}>
-      {todoItems.map((item, index) => (
+      {todoItems.map((item) => (
         <TodoItem
-          key={index}
-          todoDate={item.todoDate}
-          todoName={item.todoName}
-        />
+          todoDate={item.dueDate}
+          todoName={item.name}
+          onDeleteClick={onDeleteClick}
+        ></TodoItem>
       ))}
     </div>
   );

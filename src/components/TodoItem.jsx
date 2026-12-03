@@ -1,4 +1,4 @@
-function TodoItem({ todoName, todoDate }) {
+function TodoItem({ todoName, todoDate, onDeleteClick }) {
   return (
     <div className="container">
       <div className="row kg-row  ">
@@ -7,7 +7,12 @@ function TodoItem({ todoName, todoDate }) {
         <div className="col-4">{todoDate}</div>
 
         <div className="col-2">
-          <button className="btn-solid theme-danger kg-button">Delete</button>
+          <button
+            className="btn-solid theme-danger kg-button"
+            onClick={() => onDeleteClick(todoName)}
+          >
+            Delete
+          </button>
         </div>
       </div>
     </div>

@@ -1,15 +1,42 @@
-function AddTodo() {
+import { useState } from "react";
+
+function AddTodo({ onNewItem }) {
+  const [todoName, setTodoName] = useState("");
+  const [DueDate, setDueDate] = useState("");
+
+  const handleNameChange = (event) => {
+    setTodoName(event.target.value);
+  };
+  const handleDateChange = (event) => {
+    setDueDate(event.target.value);
+  };
+  const handleAddButtonCliked = () => {
+    onNewItem(todoName, DueDate);
+    setDueDate("");
+    setTodoName("");
+  };
   return (
-    <div>
+    <div className="container text-center">
       <div className="row kg-row  ">
         <div className="col-6">
-          <input type="text" placeholder="Enter todo here..." />
+          <input
+            type="text"
+            placeholder="Enter todo here..."
+            value={todoName}
+            onChange={handleNameChange}
+          />
         </div>
         <div className="col-4">
-          <input type="date" />
+          <input type="date" value={DueDate} onChange={handleDateChange} />
         </div>
-        <div className="col-2 ps-0">
-          <button className="btn-solid theme-success kg-button">Add</button>
+        <div className="col-2">
+          <button
+            type="button"
+            className="btn-solid theme-success kg-button"
+            onClick={handleAddButtonCliked}
+          >
+            Add
+          </button>
         </div>
       </div>
     </div>
